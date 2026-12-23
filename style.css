@@ -39,7 +39,9 @@ article{border:1px solid #c7c7ac;border-radius:18px;overflow:hidden;background:#
 
 [hidden]{display:none!important}
 .lesson-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
-.lesson-picker button{text-align:left;min-height:100px;padding:16px;font:650 1.25rem/1.3 Georgia,serif}
+.lesson-picker button{text-align:left;padding:0;overflow:hidden;font:650 1.25rem/1.3 Georgia,serif}
+.lesson-preview{display:block;width:100%;background-position:0 0;border-bottom:1px solid #c7c7ac}
+.lesson-caption{display:block;padding:14px 16px}
 .back{margin-bottom:14px}
 .scene-dots{margin:0;justify-content:center;gap:3px;padding:4px}
 .scene-dots button{width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;padding:0;background:transparent}

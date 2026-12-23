@@ -177,9 +177,16 @@ function selectLesson(newIndex) {
   byId("title").focus();
 }
 
-lessons.forEach(({phrase: label}, i) => {
+lessons.forEach(({id, phrase: label}, i) => {
   const button = document.createElement("button");
-  button.textContent = label;
+  const picture = document.createElement("span");
+  picture.className = "art lesson-preview";
+  picture.dataset.lesson = id;
+  picture.setAttribute("aria-hidden", "true");
+  const caption = document.createElement("span");
+  caption.className = "lesson-caption";
+  caption.textContent = label;
+  button.append(picture, caption);
   button.addEventListener("click", () => selectLesson(i));
   byId("lessons").append(button);
   lessonTabs.push(button);
