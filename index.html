@@ -16,14 +16,33 @@
 <meta name="twitter:image:alt" content="Atlas holds up the starry sky with one hand and a student’s lunch bag with the other.">
 </head>
 <body><main>
-<header><div class="brand">ENGLISH / SPEAKING PRACTICE</div><h1>English Story Practice</h1><p>Choose a phrase and try it in four different situations.</p></header>
-<nav aria-label="Lessons" id="lessons"></nav>
-<nav aria-label="Scenes" id="scenes"></nav>
-<article aria-labelledby="title"><div class="art" id="art" role="img"><span class="stamp" id="stamp" hidden></span></div>
-<div class="lesson"><h2 id="title"></h2><p id="setup"></p><button id="intro" class="primary">Play scene</button>
-<div class="line"><span>PLEASE SAY</span><strong id="phrase"></strong></div>
-<div class="controls"><button id="speak" class="primary">Start speaking</button><button id="hear">Hear the line</button><button id="skip">Continue without mic</button></div>
+<header><div class="brand">ENGLISH / SPEAKING PRACTICE</div><h1>English Story Practice</h1><p id="welcome">Choose a phrase and try it in four different situations.</p></header>
+<nav aria-label="Choose a phrase" id="lessons" class="lesson-picker"></nav>
+<div id="practice" hidden>
+<button id="back" class="back">Choose another phrase</button>
+<article aria-labelledby="title">
+<div class="storyboard">
+  <div class="art" id="art" role="img"><span class="stamp" id="stamp" hidden></span></div>
+  <nav aria-label="Scenes" id="scenes" class="scene-dots"></nav>
+</div>
+<div class="lesson">
+<h2 id="title" tabindex="-1"></h2><p id="setup"></p>
+<div class="line">
+  <div><span>PLEASE SAY</span><strong id="phrase"></strong></div>
+  <button id="hear" class="icon" aria-label="Hear the line" title="Hear the line"><span aria-hidden="true">🔊</span></button>
+</div>
+<div class="controls" id="speaking-controls">
+  <button id="speak" class="primary">Start speaking</button>
+  <button id="skip" class="icon" aria-label="Continue without mic" title="Continue without mic"><span aria-hidden="true">⏭</span></button>
+</div>
 <p id="status" role="status"></p>
-<section id="ending" aria-live="polite" hidden><h3>What happens next</h3><p id="outcome"></p><p id="transition"></p><button id="replay">Hear the ending</button> <button id="next" class="primary">Next scene</button><button id="again">Try again</button></section>
+<section id="ending" aria-live="polite" hidden>
+  <h3>What happens next</h3><p id="outcome"></p><p id="transition"></p>
+  <div class="controls">
+    <button id="next" class="primary">Next scene</button>
+    <button id="again">Try again</button>
+    <button id="replay" class="icon" aria-label="Hear the ending" title="Hear the ending"><span aria-hidden="true">🔊</span></button>
+  </div>
+</section>
 </div></article>
-</main></body></html>
+</div></main></body></html>

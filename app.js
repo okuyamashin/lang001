@@ -82,6 +82,7 @@ function showScene(newIndex) {
   byId("stamp").textContent = scene.stamp;
   byId("stamp").hidden = true;
   byId("ending").hidden = true;
+  byId("speaking-controls").hidden = false;
   byId("transition").textContent = index === scenes.length - 1
     ? "That was the last scene. Let’s go back to the beginning."
     : "Now, let’s go to the next scene.";
@@ -97,6 +98,7 @@ function reveal(message) {
   stopListening();
   byId("status").textContent = message;
   byId("ending").hidden = false;
+  byId("speaking-controls").hidden = true;
   byId("stamp").hidden = false;
   byId("art").classList.add("resolved");
   byId("art").setAttribute("aria-label", scenes[index].afterAlt);
@@ -153,6 +155,9 @@ function selectLesson(newIndex) {
   ({phrase, scenes} = lesson);
   targets = [phrase, ...lesson.alternatives].map(normalize);
   byId("phrase").textContent = phrase;
+  byId("welcome").hidden = true;
+  byId("lessons").hidden = true;
+  byId("practice").hidden = false;
   byId("art").dataset.lesson = lesson.id;
   lessonTabs.forEach((button, i) => {
     if (i === lessonIndex) button.setAttribute("aria-current", "true");
@@ -162,12 +167,14 @@ function selectLesson(newIndex) {
   tabs.length = 0;
   scenes.forEach(({title}, i) => {
     const tab = document.createElement("button");
-    tab.textContent = title;
+    tab.setAttribute("aria-label", title);
+    tab.title = title;
     tab.addEventListener("click", () => openScene(i));
     byId("scenes").append(tab);
     tabs.push(tab);
   });
-  showScene(0);
+  openScene(0);
+  byId("title").focus();
 }
 
 lessons.forEach(({phrase: label}, i) => {
@@ -210,12 +217,18 @@ function openScene(newIndex) {
   narrateOpening();
 }
 
-for (const id of ["intro", "hear", "replay"]) byId(id).disabled = !window.speechSynthesis;
+for (const id of ["hear", "replay"]) byId(id).disabled = !window.speechSynthesis;
 window.speechSynthesis?.getVoices();
-byId("intro").addEventListener("click", narrateOpening);
 byId("hear").addEventListener("click", () => narrate(phrase));
 byId("replay").addEventListener("click", narrateEnding);
 byId("skip").addEventListener("click", () => reveal(""));
 byId("next").addEventListener("click", () => {openScene((index + 1) % scenes.length); tabs[index].focus();});
-byId("again").addEventListener("click", () => {openScene(index); byId("intro").focus();});
-selectLesson(0);
+byId("again").addEventListener("click", () => {openScene(index); byId("title").focus();});
+byId("back").addEventListener("click", () => {
+  stopListening();
+  window.speechSynthesis?.cancel();
+  byId("practice").hidden = true;
+  byId("welcome").hidden = false;
+  byId("lessons").hidden = false;
+  lessonTabs[lessonIndex].focus();
+});
